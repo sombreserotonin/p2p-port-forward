@@ -188,18 +188,20 @@ The tunnel this script uses is an outgoing VPN for containers. It is not a way t
 
 ---
 
-## Upgrading from v0.2.0, v0.3.0 or v0.3.1
+## Upgrading from v0.2.0, v0.3.0, v0.3.1 or v0.4.0
 
 1. In User Scripts, edit the script, paste the new version over the old one and save.
 2. Coming from v0.2.0: if you copied your old settings across, replace `LOG_RETENTION_DAY=3` with `LOG_MAX_BYTES=5000000`.
-3. In qBittorrent, tick **Settings** > **WebUI** > **Bypass authentication for clients on localhost**.
+3. Coming from v0.3.1 or earlier: in qBittorrent, tick **Settings** > **WebUI** > **Bypass authentication for clients on localhost**.
 4. Click **Abort Script**, then **Run in Background**.
 
 ---
 
 ## Changelog
 
-### Unreleased
+### v0.5.0
+
+Thanks to [luuvasara](https://github.com/luuvasara) for this release ([#17](https://github.com/sombreserotonin/p2p-port-forward/pull/17)).
 
 - Removes its firewall rules when it is aborted (including with User Scripts' Abort button), and while the container is stopped or being recreated, so a new container that gets the same IP address doesn't receive the forwarded traffic.
 - Removes rules left over from an earlier run (or from v0.4.0) when it starts.
